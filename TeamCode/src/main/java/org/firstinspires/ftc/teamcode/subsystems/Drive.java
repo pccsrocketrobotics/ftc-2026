@@ -154,7 +154,7 @@ public class Drive extends SubsystemBase {
                 if (headingLock) {
                     powers = ManualDrive.headingLock(
                         follower,
-                        foresightConfig().headingFeedback.get(),
+                         foresightConfig().headingFeedback.get(),
                         powers,
                         targetHeading,
                         foresightConfig().headingBrakeCoefficients.get().x(),

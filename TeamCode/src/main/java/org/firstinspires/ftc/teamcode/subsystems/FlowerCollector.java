@@ -13,8 +13,8 @@ public class FlowerCollector extends SubsystemBase {
 
     private Servo wristL;
     private Servo wristR;
-    public static double WRIST_DOWN = 0;
-    public static double WRIST_UP = 1;
+    public static double WRIST_DOWN = 1;
+    public static double WRIST_UP = 0;
     private double wristPosition = 0;
 
     public FlowerCollector(HardwareMap hardwareMap) {

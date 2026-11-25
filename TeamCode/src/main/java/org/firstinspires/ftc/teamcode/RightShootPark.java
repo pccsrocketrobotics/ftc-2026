@@ -27,7 +27,7 @@ public class RightShootPark extends CommonOpMode{
         PoseFactory p = PoseFactory.degrees();
 
         Pose startPose = p.of(54,10.2,-90);
-        Pose shootPose = p.of(55.2,25.3,-96);
+        Pose shootPose = p.of(39,22.5,-45);
         Pose parkPose = p.of(12.6,96.6,-90);
         Pose parkControlPose = p.of(25.7,33.7,-90);
 

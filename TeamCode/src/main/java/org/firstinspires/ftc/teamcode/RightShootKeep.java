@@ -31,7 +31,7 @@ public class RightShootKeep extends CommonOpMode{
         PoseFactory p = PoseFactory.degrees();
 
         Pose startPose = p.of(54,10.2,-90);
-        Pose shootPose = p.of(55.2,25.3,-96);
+        Pose shootPose = p.of(39,22.5,-45);
         Pose gardenControlPose = p.of(30 ,5 , 200);
         Pose gardenPose = p.of(12 ,5 ,188);
         Pose parkPose = p.of(12.6,96.6,-90);

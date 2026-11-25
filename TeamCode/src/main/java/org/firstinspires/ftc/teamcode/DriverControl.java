@@ -42,6 +42,8 @@ public class DriverControl extends CommonOpMode {
         new Trigger(() -> gamepad1.dpad_left && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(58,115,96)));
         // middle right
         new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(58,26,-94)));
+        new Trigger(() -> gamepad1.dpad_up).whileActiveOnce(drive.assist(p.of(39,22.5,-45)));
+
 
         driver.getGamepadButton(GamepadKeys.Button.PS).whenPressed(new InstantCommand(() -> drive.resetFieldCentric()));
 
