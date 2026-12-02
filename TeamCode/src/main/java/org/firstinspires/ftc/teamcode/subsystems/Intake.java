@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.hardware.CRServo;
 import  com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Command;
@@ -55,7 +54,7 @@ public class Intake extends SubsystemBase {
                 () -> {}
             );
         }
-    public Command inatantInCommand() {
+    public Command instantInCommand() {
         return runOnce(
             () -> spin(-0.7)
         );

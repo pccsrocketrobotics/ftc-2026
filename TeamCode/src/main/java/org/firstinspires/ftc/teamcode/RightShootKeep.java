@@ -88,7 +88,7 @@ public class RightShootKeep extends CommonOpMode{
             transfer.inCommand().withTimeout(3000 ),
             gate.gateCloseCommand(),
             transfer.instantInCommand(),
-            intake.inatantInCommand(),
+            intake.instantInCommand(),
             new ParallelDeadlineGroup(
                 new WaitCommand(5000),
                 drive.follow(garden)

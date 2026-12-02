@@ -81,7 +81,7 @@ public class RightShootSolo2 extends CommonOpMode{
             intake.instantOutCommand(),
             drive.follow(changeSides),
             drive.follow(hive2),
-            intake.inatantInCommand(),
+            intake.instantInCommand(),
             shooter.instantShootCommand(() -> Shooter.SPEED2 + 20),
             flowerCollector.instantWristUpCommand(),
             gate.gateOpenCommand(),
@@ -110,7 +110,7 @@ public class RightShootSolo2 extends CommonOpMode{
             transfer.inCommand().withTimeout(2500 ),
             gate.gateCloseCommand(),
             transfer.instantInCommand(),
-            intake.inatantInCommand(),
+            intake.instantInCommand(),
             new ParallelDeadlineGroup(
                 new WaitCommand(5000),
                 drive.follow(garden)
