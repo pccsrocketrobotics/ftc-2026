@@ -115,6 +115,15 @@ public class Vision extends SubsystemBase {
             return counter != 0;
         }
     }
+    public HiveTipped hiveTipped() {
+        return new HiveTipped();
+    }
+    public class HiveTipped extends CommandBase{
+        @Override
+        public boolean isFinished() {
+            return getStickerPitch() > 25;
+        }
+    }
 
     public boolean hasTags(){
         return clusterId != NO_TAG;

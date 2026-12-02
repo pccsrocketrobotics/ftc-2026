@@ -31,21 +31,23 @@ public class RightShootSolo2 extends CommonOpMode{
         PoseFactory p = PoseFactory.degrees();
 
         Pose startPose = p.of(54,10.2,-90);
-        Pose shootPose = p.of(39,22.5,-45);
+        Pose shootPose = p.of(39,22.5,235);
         Pose gardenControlPose = p.of(30 ,5 , 200);
         Pose gardenPose = p.of(12 ,5 ,188);
         Pose parkPose = p.of(12.6,96.6,-90);
         Pose parkControlPose = p.of(25.7,33.7,-90);
 
-        Pose otherSidePose = p.of(64,110,90);
-        Pose otherSidePoseC1 = p.of(65,20,90);
-        Pose otherSidePoseC2 = p.of(64,42,90);
+        Pose otherSidePose = p.of(40,121.5,125);
+        Pose otherSidePoseC1 = p.of(24,48,0);
+        Pose otherSidePoseC2 = p.of(24,96,0);
 
-        Pose hive2Pose = p.of(46,118.5,110);
+        Pose hive2Pose = p.of(39,121.5,125);
         Pose park2Pose = p.of(12 ,97 , 90);
         Pose park2PoseC1 = p.of(29,115 , 90);
         Pose park2PoseC2 = p.of(53,50 , 90);
         Pose park2PoseC3 = p.of(7,75 , 90);
+
+        Pose flowerBeginning = p.of(48, 112, 90);
 
         Pose flowerPose = p.of(46, 129, 90);
 
@@ -62,10 +64,10 @@ public class RightShootSolo2 extends CommonOpMode{
 
         Path changeSides = curve(shootPose, otherSidePoseC1, otherSidePoseC2, otherSidePose).constant(otherSidePose);
         Path hive2 = line(otherSidePose, hive2Pose).linear(otherSidePose , hive2Pose);
-        Path flower = line(hive2Pose, flowerPose).constant(flowerPose).with(
+        Path flower = curve(hive2Pose, flowerBeginning, flowerPose).constant(flowerPose).with(
             c.maxVelocityConstraint.at(30.0)
         );
-        Path shoot3 = line(flowerPose, hive2Pose).linear(flowerPose, hive2Pose);
+        Path shoot3 = curve(flowerPose, flowerBeginning, hive2Pose).linear(flowerPose, hive2Pose);
         Path park2 = curve(hive2Pose, park2PoseC1, park2PoseC2, park2PoseC3, park2Pose).constant(park2Pose);
 
         Command finishTipOne = new SequentialCommandGroup(
@@ -83,7 +85,7 @@ public class RightShootSolo2 extends CommonOpMode{
             drive.follow(hive2),
             intake.instantInCommand(),
             shooter.instantShootCommand(() -> Shooter.SPEED2 + 20),
-            flowerCollector.instantWristUpCommand(),
+            flowerCollector.intstantWristDownCommand(),
             gate.gateOpenCommand(),
             new WaitCommand(2500),
             gate.gateCloseCommand(),
@@ -91,7 +93,7 @@ public class RightShootSolo2 extends CommonOpMode{
             new WaitCommand(1000),
             drive.follow(shoot3),
             gate.gateOpenCommand(),
-            flowerCollector.intstantWristDownCommand(),
+            flowerCollector.instantWristUpCommand(),
             new WaitCommand(2500),
             gate.gateCloseCommand(),
             transfer.instantStopCommand(),

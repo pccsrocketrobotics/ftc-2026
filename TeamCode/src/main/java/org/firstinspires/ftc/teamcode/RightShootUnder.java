@@ -31,19 +31,19 @@ public class RightShootUnder extends CommonOpMode{
         PoseFactory p = PoseFactory.degrees();
 
         Pose startPose = p.of(54,10.2,-90);
-        Pose shootPose = p.of(55.2,25.3,-96);
+        Pose shootPose = p.of(39,22.5,235);
         Pose gardenControlPose = p.of(30 ,5 , 200);
         Pose gardenPose = p.of(12 ,5 ,188);
         Pose parkPose = p.of(12.6,96.6,-90);
         Pose parkControlPose = p.of(25.7,33.7,-90);
 
-        Pose otherSidePose = p.of(64,110,90);
-        Pose otherSidePoseC1 = p.of(65,20,90);
-        Pose otherSidePoseC2 = p.of(64,42,90);
+        Pose otherSidePose = p.of(40,121.5,125);
+        Pose otherSidePoseC1 = p.of(24,48,0);
+        Pose otherSidePoseC2 = p.of(24,96,0);
 
-        Pose hive2Pose = p.of(46,118.5,110);
+        Pose hive2Pose = p.of(39,121.5,125);
         Pose park2Pose = p.of(12 ,97 , 90);
-        Pose park2PoseC1 = p.of(29,115 , 90);
+        Pose park2PoseC1 = p.of(24,48 , 90);
         Pose park2PoseC2 = p.of(53,50 , 90);
         Pose park2PoseC3 = p.of(7,75 , 90);
 
