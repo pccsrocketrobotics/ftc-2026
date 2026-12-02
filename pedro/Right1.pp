@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-02T00:58:38.977Z",
+  "timestamp": "2026-12-02T02:13:32.074Z",
   "startPoint": {
     "x": 54,
     "y": 10.2,
@@ -46,13 +46,25 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mx5df007-achuer",
+      "color": "#4e79a7",
+      "name": "flower1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
-        "x": 16.589799501500714,
-        "y": 46.84205256368971
+        "x": 14.95,
+        "y": 45.75
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 37.67,
+          "y": 45.31
+        }
+      ],
       "heading": {
         "type": "constant",
         "reverse": true,
@@ -73,14 +85,7 @@
             }
           ]
         }
-      },
-      "color": "#4e79a7",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "flower1"
+      }
     },
     {
       "id": "line-kfmfwgoo-nraeq0",
@@ -315,5 +320,8 @@
     "maxAcceleration": 50,
     "maxDeceleration": 50
   },
-  "activePaths": []
+  "activePaths": [
+    "Right15.pp",
+    "Right1.pp"
+  ]
 }
