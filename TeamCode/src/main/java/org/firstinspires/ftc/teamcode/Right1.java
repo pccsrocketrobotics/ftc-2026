@@ -26,7 +26,7 @@ public class Right1 extends CommonOpMode{
             drive.follow(paths.shoot1()),
             flowerCollector.intstantWristDownCommand(),
             gate.gateOpenCommand(),
-            new WaitCommand(2000),
+            new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
 //            shooter.instantStopCommand(),
             intake.instantInCommand(),
