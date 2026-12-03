@@ -39,8 +39,16 @@ public class SharedPaths {
     private final Pose shoot2LeftStart = poseFactory.of(48, 128, 90);
     private final Pose shoot2Left = poseFactory.of(43, 120, 115);
     private final Pose shoot2LeftControl1 = poseFactory.of(46.5215, 103.3298, 0);
-    private final Pose parkLeftStart = poseFactory.of(39, 120, 115);
+    private final Pose parkLeftStart = poseFactory.of(43, 120, 115);
     private final Pose parkLeft = poseFactory.of(15, 120, 90);
+
+    private final Pose shoot2Under1 = poseFactory.of(25.8107, 45.7556, 180);
+    private final Pose shoot2Under2Start = poseFactory.of(25.8107, 45.7556, 180);
+    private final Pose shoot2Under2 = poseFactory.of(59.084, 41.101, 90);
+    private final Pose shoot2Under2Control1 = poseFactory.of(41.829, 13.8395, 0);
+    private final Pose shoot2Under3 = poseFactory.of(60.4618, 117.3749, 90);
+    private final Pose shoot2Under4 = poseFactory.of(39, 120, 115);
+
     private  ForesightConfig c;
 
     public SharedPaths(ForesightConfig config){
@@ -93,6 +101,26 @@ public class SharedPaths {
 
     public Path parkLeft() {
         return Paths.line(parkLeftStart, parkLeft).linear(parkLeftStart, parkLeft);
+    }
+
+    public Path shoot2Under1() {
+        return Paths.line(flower1, shoot2Under1).constant(shoot2Under1);
+    }
+
+    public Path shoot2Under2() {
+        return Paths.curve(shoot2Under2Start, shoot2Under2Control1, shoot2Under2).linear(shoot2Under2Start, shoot2Under2);
+    }
+
+    public Path shoot2Under3() {
+        return Paths.line(shoot2Under2, shoot2Under3).constant(shoot2Under3);
+    }
+
+    public Path shoot2Under4() {
+        return Paths.line(shoot2Under3, shoot2Under4).constant(shoot2Under4);
+    }
+
+    public Path shoot2Under() {
+        return Paths.path(shoot2Under1(), shoot2Under2(), shoot2Under3(), shoot2Under4());
     }
 }
 
