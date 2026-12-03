@@ -35,13 +35,13 @@ public class DriverControl extends CommonOpMode {
         driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(flowerCollector.wristUpCommand());
 
         // corner left
-        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_left).whileActiveOnce(drive.assist(p.of(45.4,115,120)));
+        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_left).whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
         // corner right
-        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_right).whileActiveOnce(drive.assist(p.of(45.5,26,-120)));
+        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_right).whileActiveOnce(drive.assist(p.of(39,22.5,-115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
         // middle left
-        new Trigger(() -> gamepad1.dpad_left && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(58,115,96)));
+        new Trigger(() -> gamepad1.dpad_left && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(62,129,90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
         // middle right
-        new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(58,26,-94)));
+        new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(60,11,-90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
         new Trigger(() -> gamepad1.dpad_up).whileActiveOnce(drive.assist(p.of(39,22.5,-45)));
 
 

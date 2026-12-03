@@ -56,7 +56,7 @@ public class RIghtShootGarden extends CommonOpMode{
                 transfer.inCommand().withTimeout(3000 ),
                 gate.gateCloseCommand(),
                 transfer.instantInCommand(),
-                intake.inatantInCommand(),
+                intake.instantInCommand(),
                 drive.follow(garden).withTimeout(5000),
                 drive.follow(shoot2),
                 new ConditionalCommand(gate.gateOpenCommand().withTimeout(3000), gate.gateCloseCommand(), detect::isHiveUp),

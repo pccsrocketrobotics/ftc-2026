@@ -32,7 +32,10 @@ public class Right15 extends CommonOpMode{
             gate.gateCloseCommand(),
 //            shooter.instantStopCommand(),
             intake.instantInCommand(),
-            drive.follow(paths.flower1()).withTimeout(3000),
+            new ParallelDeadlineGroup(
+                    new WaitCommand(4000),
+                    drive.follow(paths.flower1())
+            ),
             new ParallelCommandGroup(
                 drive.follow(paths.shoot2()),
                 new SequentialCommandGroup(
@@ -44,7 +47,8 @@ public class Right15 extends CommonOpMode{
             gate.gateOpenCommand(),
             new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
-            drive.follow(paths.parkAfterShoot2())
+            drive.follow(paths.parkAfterShoot2()),
+            transfer.instantStopCommand()
         );
     }
     @Override

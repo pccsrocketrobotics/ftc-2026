@@ -8,6 +8,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.ParallelDeadlineGroup;
 import com.seattlesolvers.solverslib.command.SelectCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
@@ -20,54 +21,37 @@ import Ori.Coval.Logging.Logger.KoalaLog;
 @Autonomous(preselectTeleOp = "DriverControl")
 public class Left2 extends CommonOpMode {
     private Command auton;
-    private int startDelay = 10;
 
     @Override
     public void initialize() {
         super.initialize();
-
-        PoseFactory p = PoseFactory.degrees();
-
-        Pose startPose = p.of(57,130.7,90);
-        Pose shootPose = p.of(55.2,25.3,-96);
-        Pose parkPose = p.of(12.5,117,90);
-
-        setStartPose(startPose);
-
-        Path shoot = line(startPose, shootPose).linear(startPose, shootPose);
-        Path park = curve(shootPose, parkPose).linear(shootPose,parkPose);
+        SharedPaths paths = new SharedPaths(drive.foresightConfig());
+        setStartPose(paths.startLeft);
 
         auton = new SequentialCommandGroup(
+                shooter.instantShootCommand(() -> Shooter.AUTON_RIGHT),
+                transfer.instantInCommand(),
+                drive.follow(paths.shoot1Left()),
+                vision.hiveTipped().withTimeout(16000),
+                flowerCollector.intstantWristDownCommand(),
+                gate.gateOpenCommand(),
+                new WaitCommand(Shooter.SHOOT_TIME),
+                gate.gateCloseCommand(),
+                intake.instantInCommand(),
                 new ParallelDeadlineGroup(
-                        new SequentialCommandGroup(
-                                drive.follow(shoot),
-                                vision.hiveTipped().withTimeout(20000),
-                                gate.gateOpenCommand(),
-                                new WaitCommand(1500),
-                                transfer.inCommand().withTimeout(3000),
-                                gate.gateCloseCommand()
-                        ),
-                        shooter.shootCommand(() -> Shooter.SPEED2)
+                        new WaitCommand(4000),
+                        drive.follow(paths.flower1Left())
                 ),
-                drive.follow(park)
-        );
-    }
 
-    @Override
-    public void initialize_loop() {
-        super.initialize_loop();
-        if (gamepad1.dpadUpWasPressed()) {
-            startDelay++;
-            telemetry.addData("Delay before shooting", startDelay);
-            telemetry.update();
-        } else if (gamepad1.dpadDownWasPressed()) {
-            startDelay--;
-            if (startDelay < 0) {
-                startDelay = 0;
-            }
-            telemetry.addData("Delay before shooting", startDelay);
-            telemetry.update();
-        }
+                drive.follow(paths.shoot2Left()),
+                flowerCollector.instantWristUpCommand(),
+                gate.gateOpenCommand(),
+                new WaitCommand(Shooter.SHOOT_TIME),
+                gate.gateCloseCommand(),
+                transfer.instantStopCommand(),
+                intake.instantStopCommand(),
+                drive.follow(paths.parkLeft())
+        );
     }
 
     @Override

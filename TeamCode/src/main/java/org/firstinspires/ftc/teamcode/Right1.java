@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.ParallelDeadlineGroup;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 
@@ -30,8 +31,13 @@ public class Right1 extends CommonOpMode{
             gate.gateCloseCommand(),
 //            shooter.instantStopCommand(),
             intake.instantInCommand(),
-            drive.follow(paths.flower1()).withTimeout(3000),
-            drive.follow(paths.parkAfterFlower())
+            new ParallelDeadlineGroup(
+                    new WaitCommand(4000),
+                    drive.follow(paths.flower1())
+            ),
+            drive.follow(paths.parkAfterFlower()),
+            flowerCollector.instantWristUpCommand(),
+            transfer.instantStopCommand()
         );
     }
     @Override
