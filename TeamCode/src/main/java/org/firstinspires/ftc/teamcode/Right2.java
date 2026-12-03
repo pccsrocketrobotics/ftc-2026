@@ -30,11 +30,10 @@ public class Right2 extends CommonOpMode{
             gate.gateOpenCommand(),
             new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
-//            shooter.instantStopCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                    new WaitCommand(4000),
-                    drive.follow(paths.flower1())
+                new WaitCommand(4000),
+                drive.follow(paths.flower1())
             ),
             new ParallelCommandGroup(
                 drive.follow(paths.shoot2()),
@@ -50,8 +49,8 @@ public class Right2 extends CommonOpMode{
             gate.gateCloseCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                    new WaitCommand(4000),
-                    drive.follow(paths.flower2())
+                new WaitCommand(4000),
+                drive.follow(paths.flower2())
             ),
             drive.follow(paths.shoot3()),
             flowerCollector.instantWristUpCommand(),
