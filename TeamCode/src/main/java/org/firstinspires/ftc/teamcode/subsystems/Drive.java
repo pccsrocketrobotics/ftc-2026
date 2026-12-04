@@ -132,6 +132,7 @@ public class Drive extends SubsystemBase {
                 double lateral = -cube(gamepad.left_stick_x);
                 double turn = -cube(gamepad.right_trigger - gamepad.left_trigger) * 0.7;
                 double heading = follower.pose().heading();
+
                 DrivePowers robotPowers = new DrivePowers(forward, lateral, turn);
                 logPowers("ManualDrive/RobotCentric", robotPowers);
                 KoalaLog.log("ManualDrive/Heading", Math.toDegrees(heading), true);
@@ -164,7 +165,7 @@ public class Drive extends SubsystemBase {
                 KoalaLog.log("ManualDrive/HeadingLock", headingLock, true);
                 KoalaLog.log("ManualDrive/TargetHeading", Math.toDegrees(targetHeading), true);
                 logPowers("ManualDrive/Follower", powers);
-                follower.manual(powers);
+                ManualDrive.driveOrHold(follower, powers);
             }
         );
     }
