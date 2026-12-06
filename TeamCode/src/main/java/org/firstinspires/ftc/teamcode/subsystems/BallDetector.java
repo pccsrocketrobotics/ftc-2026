@@ -25,10 +25,10 @@ public class BallDetector extends SubsystemBase {
 
     @Override
     public void periodic() {
-        boolean ball1Value = ball1.getState();
-        boolean ball2Value = ball2.getState();
-        boolean ball3Value = ball3.getState();
-        boolean ball4Value = ball4.getState();
+        boolean ball1Value = !ball1.getState();
+        boolean ball2Value = !ball2.getState();
+        boolean ball3Value = !ball3.getState();
+        boolean ball4Value = !ball4.getState();
         ballCount = 0;
         if (ball1Value) {
             ballCount++;
