@@ -10,12 +10,14 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.BallDetector;
 import org.firstinspires.ftc.teamcode.subsystems.CheeseS;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerCollector;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.PowerSwitch;
+import org.firstinspires.ftc.teamcode.subsystems.RGBlights;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
@@ -38,6 +40,8 @@ public class CommonOpMode extends CommandOpMode {
     protected CheeseS cheeseS;
     protected Vision vision;
     protected PowerSwitch powerSwitch;
+    protected BallDetector ballDetector;
+    protected RGBlights rgBlights;
 
     private List<LynxModule> allHubs;
     private long lastLoopStart = 0;
@@ -59,6 +63,8 @@ public class CommonOpMode extends CommandOpMode {
         gate = new Gate(hardwareMap);
         cheeseS = new CheeseS(hardwareMap);
         powerSwitch = new PowerSwitch(hardwareMap);
+        ballDetector = new BallDetector(hardwareMap);
+        rgBlights = new RGBlights(hardwareMap, ballDetector);
 
     }
 
