@@ -31,6 +31,7 @@ public class Right3 extends CommonOpMode{
             new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
             intake.instantInCommand(),
+            new WaitCommand(4000),
             new ParallelDeadlineGroup(
                 new WaitCommand(4000),
                 drive.follow(paths.flower1())

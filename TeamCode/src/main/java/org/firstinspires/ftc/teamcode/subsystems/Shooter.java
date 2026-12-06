@@ -23,7 +23,7 @@ public class Shooter extends SubsystemBase {
     private final DcMotorEx shooter;
     public static double SPEED1 = 1020;
     public static double SPEED2 = 1060;
-    public static double SPEED3 = 1100;
+    public static double SPEED3 = 1140;
     public static double AUTON_RIGHT = 1020;
     public static long SHOOT_TIME = 2000;
     public static double P = 400, I = 0, D = 0, F = 13.8;

@@ -30,7 +30,7 @@ public class Left2 extends CommonOpMode {
             gate.gateCloseCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                new WaitCommand(4000),
+                new WaitCommand(3000),
                 drive.follow(paths.flower1Left())
             ),
 
@@ -38,10 +38,10 @@ public class Left2 extends CommonOpMode {
             flowerCollector.instantWristUpCommand(),
             gate.gateOpenCommand(),
             new WaitCommand(Shooter.SHOOT_TIME),
-            gate.gateCloseCommand(),
             transfer.instantStopCommand(),
             intake.instantStopCommand(),
-            drive.follow(paths.parkLeft())
+            drive.follow(paths.parkLeft()),
+            gate.gateCloseCommand()
         );
     }
 

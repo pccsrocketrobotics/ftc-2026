@@ -52,7 +52,7 @@ public class SharedPaths {
     private final Pose shoot2RightStart = poseFactory.of(14.9452, 45.7457, 180);
     private final Pose shoot2Right = poseFactory.of(39, 22, -115);
     private final Pose shoot2RightControl1 = poseFactory.of(37.67, 45.31, 0);
-    private final Pose garden = poseFactory.of(12, 5, 180);
+    private final Pose garden = poseFactory.of(8, 4, 180);
     private final Pose gardenControl1 = poseFactory.of(30, 5, 0);
     private final Pose shoot3RightStart = poseFactory.of(12, 5, 180);
     private final Pose shoot3Right = poseFactory.of(39, 22, -115);
@@ -150,6 +150,12 @@ public class SharedPaths {
 
     public Path parkAfterShoot3() {
         return Paths.curve(parkAfterShoot3Start, parkAfterShoot3Control1, parkAfterShoot3).linear(parkAfterShoot3Start, parkAfterShoot3);
+    }
+    public Path flower2L2() {
+        return Paths.curve(shoot2, shoot2Control1, shoot2Control2, flower1).linear(shoot2, flower1);
+    }
+    public Path parkAfterF2() {
+        return Paths.curve(flower1, shoot2Control1, parkAfterShoot3).linear(flower1,parkAfterShoot3);
     }
 }
 

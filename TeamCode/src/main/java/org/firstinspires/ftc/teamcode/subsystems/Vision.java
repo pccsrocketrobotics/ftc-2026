@@ -120,7 +120,7 @@ public class Vision extends SubsystemBase {
     public class HiveTipped extends CommandBase{
         @Override
         public boolean isFinished() {
-            return getStickerPitch() > 15;
+            return getStickerPitch() > 5;
         }
     }
 
