@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
+import Ori.Coval.Logging.Logger.KoalaLog;
+
 public class BallDetector extends SubsystemBase {
     private DigitalChannel ball1;
     private DigitalChannel ball2;
@@ -23,8 +25,31 @@ public class BallDetector extends SubsystemBase {
 
     @Override
     public void periodic() {
-       boolean ball1Value = ball1.getState();
-       boolean ball2Value = ball2.getState();
+        boolean ball1Value = ball1.getState();
+        boolean ball2Value = ball2.getState();
+        boolean ball3Value = ball2.getState();
+        boolean ball4Value = ball2.getState();
+        ballCount = 0;
+        if (ball1Value) {
+            ballCount++;
+        }
+        if (ball2Value) {
+            ballCount++;
+        }
+        if (ball3Value) {
+            ballCount++;
+        }
+        if (ball4Value) {
+            ballCount++;
+        }
+        KoalaLog.log("Ball/Count", ballCount, true);
+        KoalaLog.log("Ball/1", ball1Value, true);
+        KoalaLog.log("Ball/2", ball2Value, true);
+        KoalaLog.log("Ball/3", ball3Value, true);
+        KoalaLog.log("Ball/4", ball4Value, true);
+    }
 
+    public int getBallCount() {
+        return ballCount;
     }
 }
