@@ -33,6 +33,9 @@ public class DriverControl extends CommonOpMode {
         );
         driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(flowerCollector.wristDownCommand());
         driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(flowerCollector.wristUpCommand());
+        if (ballDetector.getBallCount() >= 4) {
+            intake.instantOutCommand();
+        }
 
         // corner left
         new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_left).whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));

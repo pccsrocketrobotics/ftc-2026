@@ -14,6 +14,7 @@ public class SharedPaths {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     public final Pose startRight = poseFactory.of(54, 10.2, -90);
+    public final Pose startShoot = poseFactory.of(60, 11, -90);
     public final Pose startLeft = poseFactory.of(31.8, 130.7, 90);
     private final Pose shoot1 = poseFactory.of(39, 22, -115);
     private final Pose parkAfterFlowerStart = poseFactory.of(16.5898, 46.8421, 180);
@@ -59,6 +60,9 @@ public class SharedPaths {
     private final Pose parkAfterShoot3Start = poseFactory.of(39, 22, -115);
     private final Pose parkAfterShoot3 = poseFactory.of(12.6, 96.6, -90);
     private final Pose parkAfterShoot3Control1 = poseFactory.of(20.3785, 42.4589, 0);
+    private final Pose halfwaySplit = poseFactory.of(61.1973, 105.986, 166.5847);
+    private final Pose point2Control1 = poseFactory.of(48.4424, 109.0283, 0);
+
 
 
     private  ForesightConfig c;
@@ -156,6 +160,19 @@ public class SharedPaths {
     }
     public Path parkAfterF2() {
         return Paths.curve(flower1, shoot2Control1, parkAfterShoot3).linear(flower1,parkAfterShoot3);
+    }
+    public Path flowertoSetup() {
+        return Paths.curve(flower2, point2Control1, halfwaySplit).reverseTangent();
+    }
+
+    public Path setupToShoot() {
+        return Paths.line(halfwaySplit, startShoot).constant(-90);
+    }
+    public Path shootToParkSetup() {
+        return Paths.line(startShoot, halfwaySplit).constant(90);
+    }
+    public Path splitToPark() {
+        return Paths.line(halfwaySplit, parkLeft).linear(halfwaySplit, parkLeft);
     }
 }
 
