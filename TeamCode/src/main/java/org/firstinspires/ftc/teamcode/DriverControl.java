@@ -8,6 +8,8 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
+import java.util.function.BooleanSupplier;
+
 import Ori.Coval.Logging.Logger.KoalaLog;
 
 @TeleOp
@@ -38,14 +40,16 @@ public class DriverControl extends CommonOpMode {
 //            intake.instantOutCommand();
 //        }
 
-        // corner left
-        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_left).whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
-        // corner right
-        new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_right).whileActiveOnce(drive.assist(p.of(39,22.5,-115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
-        // middle left
-        new Trigger(() -> gamepad1.dpad_left && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(62,129,90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
-        // middle right
-        new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(60,11,-90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
+        // These triggers stay true until all d-pad buttons are released
+        Trigger cornerLeft  = dpadLatch(() -> gamepad1.dpad_down && gamepad1.dpad_left);
+        Trigger cornerRight = dpadLatch(() -> gamepad1.dpad_down && gamepad1.dpad_right);
+        Trigger middleLeft  = new Trigger(() -> gamepad1.dpad_left  && !gamepad1.dpad_down).and(cornerLeft.negate());
+        Trigger middleRight = new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).and(cornerRight.negate());
+
+        cornerLeft.whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
+        cornerRight.whileActiveOnce(drive.assist(p.of(39,22.5,-115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
+        middleLeft.whileActiveOnce(drive.assist(p.of(62,129,90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
+        middleRight.whileActiveOnce(drive.assist(p.of(60,11,-90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
 
 
         driver.getGamepadButton(GamepadKeys.Button.PS).whenPressed(new InstantCommand(() -> drive.resetFieldCentric()));
@@ -66,6 +70,20 @@ public class DriverControl extends CommonOpMode {
 
 
         operater.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenHeld(gate.gateOpenCommand()).whenReleased(gate.gateCloseCommand());
+    }
+
+    // Turns on when `on` is true, stays on until all d-pad buttons are released
+    private Trigger dpadLatch(BooleanSupplier on) {
+        boolean[] state = {false};
+        return new Trigger(() -> {
+            boolean anyDpad = gamepad1.dpad_down || gamepad1.dpad_up || gamepad1.dpad_left || gamepad1.dpad_right;
+            if (on.getAsBoolean()) {
+                state[0] = true;
+            } else if (!anyDpad) {
+                state[0] = false;
+            }
+            return state[0];
+        });
     }
 
     @Override
