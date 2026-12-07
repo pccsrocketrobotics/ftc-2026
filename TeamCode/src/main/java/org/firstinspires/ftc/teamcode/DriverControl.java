@@ -33,9 +33,10 @@ public class DriverControl extends CommonOpMode {
         );
         driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(flowerCollector.wristDownCommand());
         driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(flowerCollector.wristUpCommand());
-        if (ballDetector.getBallCount() >= 4) {
-            intake.instantOutCommand();
-        }
+//        FIXME: this doesn't work as intended since initialize runs once at op mode init, not in a loop
+//        if (ballDetector.getBallCount() >= 4) {
+//            intake.instantOutCommand();
+//        }
 
         // corner left
         new Trigger(() -> gamepad1.dpad_down && gamepad1.dpad_left).whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
@@ -45,7 +46,6 @@ public class DriverControl extends CommonOpMode {
         new Trigger(() -> gamepad1.dpad_left && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(62,129,90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
         // middle right
         new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).whileActiveOnce(drive.assist(p.of(60,11,-90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
-        new Trigger(() -> gamepad1.dpad_up).whileActiveOnce(drive.assist(p.of(39,22.5,-45)));
 
 
         driver.getGamepadButton(GamepadKeys.Button.PS).whenPressed(new InstantCommand(() -> drive.resetFieldCentric()));
