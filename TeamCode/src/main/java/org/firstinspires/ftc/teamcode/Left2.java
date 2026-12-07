@@ -33,7 +33,6 @@ public class Left2 extends CommonOpMode {
                 new WaitCommand(3000),
                 drive.follow(paths.flower1Left())
             ),
-
             drive.follow(paths.shoot2Left()),
             flowerCollector.instantWristUpCommand(),
             gate.gateOpenCommand(),

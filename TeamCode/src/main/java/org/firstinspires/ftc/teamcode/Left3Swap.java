@@ -35,17 +35,17 @@ public class Left3Swap extends CommonOpMode {
                 drive.follow(paths.flower1Left())
             ),
             intake.instantStopCommand(),
-            drive.follow(paths.flowertoSetup()),
+            drive.follow(paths.shoot2Swap1()),
             flowerCollector.instantWristUpCommand(),
-            drive.follow(paths.shootToParkSetup()),
+            drive.follow(paths.shoot2Shoot()),
             vision.hiveTipped().withTimeout(5000),
             gate.gateOpenCommand(),
             new WaitCommand(3000),
             gate.gateCloseCommand(),
             intake.instantStopCommand(),
             transfer.instantStopCommand(),
-            drive.follow(paths.shootToParkSetup()),
-            drive.follow(paths.splitToPark())
+            drive.follow(paths.parkSwap()),
+            drive.follow(paths.parkLeft())
         );
     }
 

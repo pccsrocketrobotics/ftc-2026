@@ -62,12 +62,16 @@ public class SharedPaths {
     private final Pose parkAfterShoot3Control1 = poseFactory.of(20.3785, 42.4589, 0);
     private final Pose halfwaySplit = poseFactory.of(61.1973, 105.986, 166.5847);
     private final Pose point2Control1 = poseFactory.of(48.4424, 109.0283, 0);
+    private final Pose shoot2Swap1 = poseFactory.of(64.1021, 102.4137, 90);
+    private final Pose shoot2Swap1Control1 = poseFactory.of(50.4835, 105.3687, 0);
+    private final Pose shoot2ShootStart = poseFactory.of(64.1021, 102.4137, 90);
+    private final Pose shoot2Shoot = poseFactory.of(60.1, 11, -90);
+    private final Pose parkSwap = poseFactory.of(63.9578, 101.6272, -92.4375);
 
 
+    private ForesightConfig c;
 
-    private  ForesightConfig c;
-
-    public SharedPaths(ForesightConfig config){
+    public SharedPaths(ForesightConfig config) {
         this.c = config;
     }
 
@@ -78,19 +82,21 @@ public class SharedPaths {
 
     public Path flower1() {
         return Paths.curve(shoot1, flower1Control1, flower1).constant(flower1).with(
-                c.maxVelocityConstraint.at(30.0)
+            c.maxVelocityConstraint.at(30.0)
         );
     }
 
     public Path parkAfterFlower() {
         return Paths.curve(parkAfterFlowerStart, parkAfterFlowerControl1, parkAfterFlower).linear(parkAfterFlowerStart, parkAfterFlower);
     }
+
     public Path shoot2() {
         return Paths.curve(shoot2Start, shoot2Control1, shoot2Control2, shoot2).linear(shoot2Start, shoot2);
     }
+
     public Path flower2() {
         return Paths.curve(shoot2, flower2Control1, flower2).constant(flower2).with(
-                c.maxVelocityConstraint.at(30.0)
+            c.maxVelocityConstraint.at(30.0)
         );
     }
 
@@ -101,16 +107,17 @@ public class SharedPaths {
     public Path parkAfterShoot2() {
         return Paths.curve(parkAfterShoot2Start, parkAfterShoot2Control1, parkAfterShoot2).linear(parkAfterShoot2Start, parkAfterShoot2);
     }
+
     public Path shoot1Left() {
         return Paths.line(startLeft, shoot1Left).linear(startLeft, shoot1Left);
     }
+
     public Path flower1Left() {
         return Paths.curve(shoot1Left, flower1LeftControl1, flower1Left).constant(flower1Left).with(
-                c.maxVelocityConstraint.at(30.0)
+            c.maxVelocityConstraint.at(30.0)
         );
 
     }
-
     public Path shoot2Left() {
         return Paths.curve(shoot2LeftStart, shoot2LeftControl1, shoot2Left).linear(shoot2LeftStart, shoot2Left);
     }
@@ -138,6 +145,7 @@ public class SharedPaths {
     public Path shoot2Under() {
         return Paths.path(shoot2Under1(), shoot2Under2(), shoot2Under3(), shoot2Under4());
     }
+
     public Path shoot2Right() {
         return Paths.curve(shoot2RightStart, shoot2RightControl1, shoot2Right).linear(shoot2RightStart, shoot2Right);
     }
@@ -155,24 +163,24 @@ public class SharedPaths {
     public Path parkAfterShoot3() {
         return Paths.curve(parkAfterShoot3Start, parkAfterShoot3Control1, parkAfterShoot3).linear(parkAfterShoot3Start, parkAfterShoot3);
     }
+
     public Path flower2L2() {
         return Paths.curve(shoot2, shoot2Control1, shoot2Control2, flower1).linear(shoot2, flower1);
     }
+
     public Path parkAfterF2() {
-        return Paths.curve(flower1, shoot2Control1, parkAfterShoot3).linear(flower1,parkAfterShoot3);
+        return Paths.curve(flower1, shoot2Control1, parkAfterShoot3).linear(flower1, parkAfterShoot3);
     }
-    public Path flowertoSetup() {
-        return Paths.curve(flower2, point2Control1, halfwaySplit).reverseTangent();
+    public Path shoot2Swap1() {
+        return Paths.curve(flower1Left, shoot2Swap1Control1, shoot2Swap1).constant(shoot2Swap1);
     }
 
-    public Path setupToShoot() {
-        return Paths.line(halfwaySplit, startShoot).constant(-90);
+    public Path shoot2Shoot() {
+        return Paths.line(shoot2ShootStart, shoot2Shoot).linear(shoot2ShootStart, shoot2Shoot);
     }
-    public Path shootToParkSetup() {
-        return Paths.line(startShoot, halfwaySplit).constant(90);
-    }
-    public Path splitToPark() {
-        return Paths.line(halfwaySplit, parkLeft).linear(halfwaySplit, parkLeft);
+
+    public Path parkSwap() {
+        return Paths.line(shoot2Shoot, parkSwap).reverseTangent();
     }
 }
 
