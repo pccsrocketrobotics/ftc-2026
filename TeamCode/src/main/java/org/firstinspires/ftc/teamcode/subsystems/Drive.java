@@ -178,10 +178,17 @@ public class Drive extends SubsystemBase {
     public Command assist(Pose target) {
         return startEnd(
                 () -> {
-                    Path path = line(follower.pose(), target).linear(follower.pose(), target);
-                    follower.follow(path);
+//                    Path path = line(follower.pose(), target).linear(follower.pose(), target);
+//                    follower.follow(path);
+                    follower.hold(target);
+                    KoalaLog.logPose2d("Drive/AssistTarget", target.x() * .0254, target.y() * .0254, target.heading(), true);
+                    KoalaLog.logPose2d("Drive/AssistTargetInch", target.x(), target.y(), Math.toDegrees(target.heading()), true);
+                    KoalaLog.log("Drive/AssistActive", true, true);
                 },
-                () -> follower.stop()
+                () -> {
+                    follower.stop();
+                    KoalaLog.log("Drive/AssistActive", false, true);
+                }
         );
     }
 
