@@ -41,7 +41,7 @@ public class CommonOpMode extends CommandOpMode {
     protected Vision vision;
     protected PowerSwitch powerSwitch;
     protected BallDetector ballDetector;
-    protected RGBlights rgBlights;
+    protected RGBlights rgbLights;
 
     private List<LynxModule> allHubs;
     private long lastLoopStart = 0;
@@ -64,8 +64,7 @@ public class CommonOpMode extends CommandOpMode {
         cheeseS = new CheeseS(hardwareMap);
         powerSwitch = new PowerSwitch(hardwareMap);
         ballDetector = new BallDetector(hardwareMap);
-        rgBlights = new RGBlights(hardwareMap, ballDetector);
-
+        rgbLights = new RGBlights(hardwareMap, ballDetector);
     }
 
     @Override

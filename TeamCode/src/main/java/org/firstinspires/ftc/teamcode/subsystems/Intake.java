@@ -30,30 +30,31 @@ public class Intake extends SubsystemBase {
     }
 
     public void spin(double power) {
-    intakePower = power;
-    intake.setPower(power);
+        intakePower = power;
+        intake.setPower(power);
     }
 
-        public Command inCommand() {
-             return startEnd(
-                  () -> spin(-0.7),
-                  () -> spin(0)
-            );
-        }
+    public Command inCommand() {
+         return startEnd(
+              () -> spin(-0.7),
+              () -> spin(0)
+        );
+    }
 
-        public Command outCommand() {
-            return startEnd(
-                () -> spin(0.7),
-                () -> spin(0)
-            );
-        }
+    public Command outCommand() {
+        return startEnd(
+            () -> spin(0.7),
+            () -> spin(0)
+        );
+    }
 
-        public Command stopCommand() {
-            return startEnd(
-                () -> spin(0),
-                () -> {}
-            );
-        }
+    public Command stopCommand() {
+        return startEnd(
+            () -> spin(0),
+            () -> {}
+        );
+    }
+
     public Command instantInCommand() {
         return runOnce(
             () -> spin(-0.7)
@@ -71,5 +72,4 @@ public class Intake extends SubsystemBase {
             () -> spin(0)
         );
     }
-
 }
