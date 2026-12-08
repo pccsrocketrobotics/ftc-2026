@@ -20,7 +20,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath "dev.frozenmilk:Load:0.3.2"
+        classpath "dev.frozenmilk:Load:0.3.2" // SLOTH-ENABLED
     }
 }
 
@@ -45,7 +45,7 @@ repositories {
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation("dev.frozenmilk.sinister:Sloth:0.3.2")
+    implementation("dev.frozenmilk.sinister:Sloth:0.3.2") // SLOTH-ENABLED
 }
 
-apply plugin: 'dev.frozenmilk.sinister.sloth.load'
+apply plugin: 'dev.frozenmilk.sinister.sloth.load' // SLOTH-ENABLED

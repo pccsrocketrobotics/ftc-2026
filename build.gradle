@@ -29,3 +29,66 @@ allprojects {
 repositories {
     mavenCentral()
 }
+
+// Toggle the Sloth hot-reload library on or off.
+//   ./gradlew enableSloth   -> fast iteration with deploySloth (slower robot boot)
+//   ./gradlew disableSloth  -> stock SDK loading, fastest boot (use for competition)
+// In Gradle files, lines tagged "// SLOTH-ENABLED" are active only when Sloth is on,
+// lines tagged "// SLOTH-DISABLED" only when it's off; the other mode comments them out.
+// Android Studio run configurations are swapped as whole files in .run/:
+//   X.run.xml.sloth   -> the version used when Sloth is on
+//   X.run.xml.nosloth -> the version used when Sloth is off
+// The active one is renamed to X.run.xml; the inactive one keeps its suffix.
+// A configuration with no .nosloth version (like Sloth Load) is hidden when Sloth is off.
+// Do a full install after switching.
+def slothFiles = ['build.dependencies.gradle', 'TeamCode/build.gradle']
+def slothRunConfigs = ['Sloth Load', 'TeamCode']
+
+def toggleSlothLine = { String line, String on, String off ->
+    def m = line =~ /^(\s*)(\/\/ ?)?(.*\/\/ ?(SLOTH-ENABLED|SLOTH-DISABLED)\s*)$/
+    if (!m.matches()) return line
+    def (indent, commented, body, tag) = [m.group(1), m.group(2) != null, m.group(3), m.group(4)]
+    if (tag == on && commented) return indent + body
+    if (tag == off && !commented) return indent + '// ' + body
+    return line
+}
+
+def toggleSloth = { boolean enable ->
+    def on = enable ? 'SLOTH-ENABLED' : 'SLOTH-DISABLED'
+    def off = enable ? 'SLOTH-DISABLED' : 'SLOTH-ENABLED'
+    slothFiles.each { path ->
+        def f = file(path)
+        if (!f.exists()) return
+        def eol = f.text.contains('\r\n') ? '\r\n' : '\n'
+        f.text = f.text.split('\r?\n', -1).collect { toggleSlothLine(it, on, off) }.join(eol)
+    }
+    slothRunConfigs.each { name ->
+        def active = file(".run/${name}.run.xml")
+        def wanted = file(".run/${name}.run.xml.${enable ? 'sloth' : 'nosloth'}")
+        def stash = file(".run/${name}.run.xml.${enable ? 'nosloth' : 'sloth'}")
+        // No version waiting for this mode: either already switched, or (when disabling)
+        // a Sloth-only configuration that gets hidden.
+        if (!wanted.exists()) {
+            if (active.exists() && !stash.exists() && !enable) active.renameTo(stash)
+            return
+        }
+        if (active.exists()) {
+            if (stash.exists()) throw new GradleException("Both ${active.name} and ${stash.name} exist; remove one")
+            active.renameTo(stash)
+        }
+        wanted.renameTo(active)
+    }
+    println "Sloth ${enable ? 'enabled' : 'disabled'}. Sync Gradle and do a full install."
+}
+
+tasks.register('enableSloth') {
+    group = 'sloth'
+    description = 'Turns on the Sloth hot-reload library'
+    doLast { toggleSloth(true) }
+}
+
+tasks.register('disableSloth') {
+    group = 'sloth'
+    description = 'Turns off the Sloth hot-reload library for faster robot boot'
+    doLast { toggleSloth(false) }
+}
