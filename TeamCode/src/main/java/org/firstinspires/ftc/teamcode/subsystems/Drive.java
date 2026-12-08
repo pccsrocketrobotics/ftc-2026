@@ -195,8 +195,12 @@ public class Drive extends SubsystemBase {
     public void resetFieldCentric() {
         KoalaLog.log("Drive/HeadingBeforeReset", Math.toDegrees(follower.pose().heading()), true);
         Pose before = follower.pose();
-        follower.localizer.reset();
+      //  follower.localizer.reset();
         follower.setPose(new Pose(before.x(), before.y(), 0));
+    }
+    public void resetPose() {
+        Pose before = follower.pose();
+        follower.setPose(new Pose(6, 6, before.heading()));
     }
 
     public Command follow(Path path) {

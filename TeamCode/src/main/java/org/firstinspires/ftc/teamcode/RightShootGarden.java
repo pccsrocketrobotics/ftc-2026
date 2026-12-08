@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Vision;
 import Ori.Coval.Logging.Logger.KoalaLog;
 
 @Autonomous(preselectTeleOp = "DriverControl")
-public class RIghtShootGarden extends CommonOpMode{
+public class RightShootGarden extends CommonOpMode{
 
     private Command auton;
 

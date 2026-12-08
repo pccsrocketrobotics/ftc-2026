@@ -53,6 +53,7 @@ public class DriverControl extends CommonOpMode {
 
 
         driver.getGamepadButton(GamepadKeys.Button.PS).whenPressed(new InstantCommand(() -> drive.resetFieldCentric()));
+        driver.getGamepadButton(GamepadKeys.Button.BACK).whenPressed(new InstantCommand(() -> drive.resetPose()));
 
 
         //Operator

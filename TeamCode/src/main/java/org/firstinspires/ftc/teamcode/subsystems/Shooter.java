@@ -27,10 +27,10 @@ public class Shooter extends SubsystemBase {
     public static double AUTON_RIGHT = 1020;
     public static long SHOOT_TIME = 2000;
     public static double P = 400, I = 0, D = 0, F = 13.8;
-    public static double RMIN = 27;
-    public static double RMAX = 47;
-    public static double  SMIN = 1100;
-    public static double SMAX = 1300;
+    public static double RMIN = 34;
+    public static double RMAX = 57;
+    public static double  SMIN = 1000;
+    public static double SMAX = 1100;
     private double shooterSpeed;
     private final Vision vision;
 

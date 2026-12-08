@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
+import com.seattlesolvers.solverslib.util.MovingAverageFilter;
 
 import Ori.Coval.Logging.Logger.KoalaLog;
 
@@ -14,6 +15,8 @@ public class BallDetector extends SubsystemBase {
     private DigitalChannel ball4;
 
     private int ballCount = 0;
+    private int ballCountFiltered = 0;
+    private final MovingAverageFilter filter = new MovingAverageFilter(20);
 
     public BallDetector(HardwareMap hardwareMap) {
         super();
@@ -42,7 +45,12 @@ public class BallDetector extends SubsystemBase {
         if (ball4Value) {
             ballCount++;
         }
+        filter.update(ballCount);
+        if (Math.abs(ballCountFiltered - filter.get()) > 0.7) {
+            ballCountFiltered = (int) Math.round(filter.get());
+        }
         KoalaLog.log("Ball/Count", ballCount, true);
+        KoalaLog.log("Ball/CountFilter", ballCountFiltered, true);
         KoalaLog.log("Ball/1", ball1Value, true);
         KoalaLog.log("Ball/2", ball2Value, true);
         KoalaLog.log("Ball/3", ball3Value, true);
@@ -50,6 +58,6 @@ public class BallDetector extends SubsystemBase {
     }
 
     public int getBallCount() {
-        return ballCount;
+        return ballCountFiltered;
     }
 }
