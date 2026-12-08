@@ -43,11 +43,15 @@ public class DriverControl extends CommonOpMode {
         // These triggers stay true until all d-pad buttons are released
         Trigger cornerLeft  = dpadLatch(() -> gamepad1.dpad_down && gamepad1.dpad_left);
         Trigger cornerRight = dpadLatch(() -> gamepad1.dpad_down && gamepad1.dpad_right);
-        Trigger middleLeft  = new Trigger(() -> gamepad1.dpad_left  && !gamepad1.dpad_down).and(cornerLeft.negate());
-        Trigger middleRight = new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).and(cornerRight.negate());
+        Trigger farLeft  = dpadLatch(() -> gamepad1.dpad_up && gamepad1.dpad_left);
+        Trigger farRight = dpadLatch(() -> gamepad1.dpad_up && gamepad1.dpad_right);
+        Trigger middleLeft  = new Trigger(() -> gamepad1.dpad_left  && !gamepad1.dpad_down).and(cornerLeft.negate()).and(farLeft.negate());
+        Trigger middleRight = new Trigger(() -> gamepad1.dpad_right && !gamepad1.dpad_down).and(cornerRight.negate()).and(farRight.negate());
 
         cornerLeft.whileActiveOnce(drive.assist(p.of(41,119.5,115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
         cornerRight.whileActiveOnce(drive.assist(p.of(39,22.5,-115)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
+        farLeft.whileActiveOnce(drive.assist(p.of(83,119.5,65)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
+        farRight.whileActiveOnce(drive.assist(p.of(81,22.5,-65)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED1)));
         middleLeft.whileActiveOnce(drive.assist(p.of(62,129,90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
         middleRight.whileActiveOnce(drive.assist(p.of(60,11,-90)).alongWith(shooter.instantShootCommand(() -> Shooter.SPEED2)));
 
