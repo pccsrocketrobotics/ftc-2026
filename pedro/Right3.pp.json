@@ -57,7 +57,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.9452,
-        "y": 45.7457
+        "y": 47
       },
       "controlPoints": [
         {
@@ -140,8 +140,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 12,
-        "y": 5
+        "x": 8,
+        "y": 4
       },
       "controlPoints": [
         {
@@ -219,8 +219,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 12.6,
-        "y": 96.6
+        "x": 15,
+        "y": 92
       },
       "controlPoints": [
         {

@@ -17,7 +17,7 @@ public class SharedPaths {
     public final Pose startShoot = poseFactory.of(60, 11, -90);
     public final Pose startLeft = poseFactory.of(31.8, 130.7, 90);
     private final Pose shoot1 = poseFactory.of(39, 22, -115);
-    private final Pose parkAfterFlowerStart = poseFactory.of(16.5898, 46.8421, 180);
+    private final Pose parkAfterFlowerStart = poseFactory.of(14.9452, 47, 180);
     private final Pose parkAfterFlower = poseFactory.of(15, 92, -90);
     private final Pose parkAfterFlowerControl1 = poseFactory.of(40.7751, 56.4497, 0);
     private final Pose flower1 = poseFactory.of(14.9452, 47, 180);
@@ -50,12 +50,12 @@ public class SharedPaths {
     private final Pose shoot2Under3 = poseFactory.of(64, 117.3749, 90);
     private final Pose shoot2Under4 = poseFactory.of(39, 120, 115);
 
-    private final Pose shoot2RightStart = poseFactory.of(14.9452, 45.7457, 180);
+    private final Pose shoot2RightStart = poseFactory.of(14.9452, 47, 180);
     private final Pose shoot2Right = poseFactory.of(39, 22, -115);
     private final Pose shoot2RightControl1 = poseFactory.of(37.67, 45.31, 0);
     private final Pose garden = poseFactory.of(8, 4, 180);
     private final Pose gardenControl1 = poseFactory.of(30, 5, 0);
-    private final Pose shoot3RightStart = poseFactory.of(12, 5, 180);
+    private final Pose shoot3RightStart = poseFactory.of(8, 4, 180);
     private final Pose shoot3Right = poseFactory.of(39, 22, -115);
     private final Pose parkAfterShoot3Start = poseFactory.of(39, 22, -115);
     private final Pose parkAfterShoot3 = poseFactory.of(15, 92, -90);
@@ -67,6 +67,7 @@ public class SharedPaths {
     private final Pose shoot2ShootStart = poseFactory.of(64.1021, 102.4137, 90);
     private final Pose shoot2Shoot = poseFactory.of(60.1, 11, -90);
     private final Pose parkSwap = poseFactory.of(63.9578, 101.6272, -92.4375);
+    private final Pose parkLeftSwapStart = poseFactory.of(63.9578, 101.6272, -92.4375);
 
 
     private ForesightConfig c;
@@ -181,6 +182,10 @@ public class SharedPaths {
 
     public Path parkSwap() {
         return Paths.line(shoot2Shoot, parkSwap).reverseTangent();
+    }
+
+    public Path parkLeftSwap() {
+        return Paths.line(parkLeftSwapStart, parkLeft).linear(parkLeftSwapStart, parkLeft);
     }
 }
 

@@ -56,8 +56,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.95,
-        "y": 45.75
+        "x": 14.9452,
+        "y": 47
       },
       "controlPoints": [
         {
@@ -67,7 +67,7 @@
       ],
       "heading": {
         "type": "constant",
-        "reverse": true,
+        "reverse": false,
         "degrees": 180,
         "startDeg": 0,
         "endDeg": 0,
@@ -98,8 +98,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 12.6,
-        "y": 96.6
+        "x": 15,
+        "y": 92
       },
       "controlPoints": [
         {

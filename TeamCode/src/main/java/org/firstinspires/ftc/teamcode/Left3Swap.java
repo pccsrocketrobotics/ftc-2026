@@ -45,7 +45,7 @@ public class Left3Swap extends CommonOpMode {
             intake.instantStopCommand(),
             transfer.instantStopCommand(),
             drive.follow(paths.parkSwap()),
-            drive.follow(paths.parkLeft())
+            drive.follow(paths.parkLeftSwap())
         );
     }
 
