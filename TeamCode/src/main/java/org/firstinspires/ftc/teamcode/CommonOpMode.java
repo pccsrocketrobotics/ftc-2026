@@ -56,15 +56,16 @@ public class CommonOpMode extends CommandOpMode {
 
         vision = new Vision(hardwareMap);
         drive = new Drive(hardwareMap, blackboard, vision);
-        intake = new Intake(hardwareMap);
+        ballDetector = new BallDetector(hardwareMap);
+        intake = new Intake(hardwareMap, ballDetector);
         shooter = new Shooter(hardwareMap, vision);
         flowerCollector = new FlowerCollector(hardwareMap);
         transfer = new Transfer(hardwareMap);
         gate = new Gate(hardwareMap);
         cheeseS = new CheeseS(hardwareMap);
         powerSwitch = new PowerSwitch(hardwareMap);
-        ballDetector = new BallDetector(hardwareMap);
         rgbLights = new RGBlights(hardwareMap, ballDetector);
+
     }
 
     @Override

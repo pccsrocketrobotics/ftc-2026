@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import  com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
@@ -14,10 +17,14 @@ import Ori.Coval.Logging.Logger.KoalaLog;
 public class Intake extends SubsystemBase {
 
     private final DcMotorEx intake;
+    public static double INTAKE_POWER = 0.7;
     private double intakePower = 0;
+    private final BallDetector ballDetector;
 
-    public Intake(HardwareMap hardwareMap) {
+    public Intake(HardwareMap hardwareMap, BallDetector ballDetector1) {
         intake = hardwareMap.get(DcMotorEx.class, "intake");
+        intake.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.ballDetector = ballDetector1;
     }
 
 
@@ -33,17 +40,16 @@ public class Intake extends SubsystemBase {
         intakePower = power;
         intake.setPower(power);
     }
-
     public Command inCommand() {
          return startEnd(
-              () -> spin(-0.7),
+              () -> spin(INTAKE_POWER),
               () -> spin(0)
         );
     }
 
     public Command outCommand() {
         return startEnd(
-            () -> spin(0.7),
+            () -> spin(-INTAKE_POWER),
             () -> spin(0)
         );
     }
@@ -57,13 +63,13 @@ public class Intake extends SubsystemBase {
 
     public Command instantInCommand() {
         return runOnce(
-            () -> spin(-0.7)
+            () -> spin(INTAKE_POWER)
         );
     }
 
     public Command instantOutCommand() {
         return runOnce(
-            () -> spin(0.7)
+            () -> spin(-INTAKE_POWER)
         );
     }
 
@@ -72,4 +78,37 @@ public class Intake extends SubsystemBase {
             () -> spin(0)
         );
     }
+
+    public Command smartInCommand() {
+        return new SmartIn();
+    }
+    class SmartIn extends CommandBase{
+        private final ElapsedTime timer = new ElapsedTime();
+
+        public SmartIn() {
+            addRequirements(Intake.this);
+        }
+
+        @Override
+        public void initialize() {
+            timer.reset();
+            spin(INTAKE_POWER);
+        }
+
+        @Override
+        public void execute() {
+            if (ballDetector.getBallCount() >= 4 && timer.seconds() > 1.0) {
+                spin(-INTAKE_POWER);
+            } else if (ballDetector.getBallCount() < 4) {
+                timer.reset();
+                spin(INTAKE_POWER);
+            }
+        }
+
+        @Override
+        public void end(boolean interrupted) {
+            spin(0);
+        }
+    }
+
 }

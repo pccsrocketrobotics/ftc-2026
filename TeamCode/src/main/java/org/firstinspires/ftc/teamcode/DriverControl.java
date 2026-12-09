@@ -35,10 +35,6 @@ public class DriverControl extends CommonOpMode {
         );
         driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(flowerCollector.wristDownCommand());
         driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(flowerCollector.wristUpCommand());
-//        FIXME: this doesn't work as intended since initialize runs once at op mode init, not in a loop
-//        if (ballDetector.getBallCount() >= 4) {
-//            intake.instantOutCommand();
-//        }
 
         // These triggers stay true until all d-pad buttons are released
         Trigger cornerLeft  = dpadLatch(() -> gamepad1.dpad_down && gamepad1.dpad_left);
@@ -63,7 +59,7 @@ public class DriverControl extends CommonOpMode {
         //Operator
 
         operater.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(intake.outCommand().alongWith(transfer.outCommand()));
-        operater.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(intake.inCommand().alongWith(transfer.inCommand()));
+        operater.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(intake.smartInCommand().alongWith(transfer.inCommand()));
         operater.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(intake.stopCommand().alongWith(transfer.stopCommand()));
         operater.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(intake.outCommand().alongWith(transfer.inCommand()));
 
@@ -108,7 +104,7 @@ public class DriverControl extends CommonOpMode {
             schedule(cheeseS.inSideCommand());
             schedule(gate.gateCloseCommand());
             schedule(shooter.shootCommand(() -> Shooter.SPEED2));
-            schedule(intake.inCommand());
+            schedule(intake.smartInCommand());
             schedule(transfer.inCommand());
         }
 
