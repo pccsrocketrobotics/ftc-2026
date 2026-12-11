@@ -8,6 +8,7 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 
 public class SharedPaths {
 
@@ -55,11 +56,6 @@ public class SharedPaths {
     private final Pose shoot2RightControl1 = poseFactory.of(37.67, 45.31, 0);
     private final Pose garden = poseFactory.of(8, 4, 180);
     private final Pose gardenControl1 = poseFactory.of(30, 5, 0);
-    private final Pose shoot3RightStart = poseFactory.of(8, 4, 180);
-    private final Pose shoot3Right = poseFactory.of(39, 22, -115);
-    private final Pose parkAfterShoot3Start = poseFactory.of(39, 22, -115);
-    private final Pose parkAfterShoot3 = poseFactory.of(15, 92, -90);
-    private final Pose parkAfterShoot3Control1 = poseFactory.of(20.3785, 42.4589, 0);
     private final Pose halfwaySplit = poseFactory.of(61.1973, 105.986, 166.5847);
     private final Pose point2Control1 = poseFactory.of(48.4424, 109.0283, 0);
     private final Pose shoot2Swap1 = poseFactory.of(64.1021, 102.4137, 90);
@@ -68,8 +64,26 @@ public class SharedPaths {
     private final Pose shoot2Shoot = poseFactory.of(60.1, 11, -90);
     private final Pose parkSwap = poseFactory.of(63.9578, 101.6272, -92.4375);
     private final Pose parkLeftSwapStart = poseFactory.of(63.9578, 101.6272, -92.4375);
-
-
+    private final Pose garden1 = poseFactory.of(28.16, 6.5, 180);
+    private final Pose garden2 = poseFactory.of(13, 6.5, 180);
+    private final Pose shoot2RightSegment1Heading = poseFactory.of(39, 22, 180);
+    private final Pose shoot2RightSegment2Heading = poseFactory.of(39, 22, -115);
+    private final Pose flower1Second = poseFactory.of(14.9452, 47, 180);
+    private final Pose flower1SecondControl1 = poseFactory.of(37.675, 45.3132, 0);
+    private final Pose shoot3RightStart = poseFactory.of(14.9452, 47, 180);
+    private final Pose shoot3Right = poseFactory.of(39, 22, -115);
+    private final Pose shoot3RightControl1 = poseFactory.of(37.6693, 45.1028, 0);
+    private final Pose parkAfterShoot3Start = poseFactory.of(39, 22, -115);
+    private final Pose parkAfterShoot3 = poseFactory.of(15, 92, -90);
+    private final Pose parkAfterShoot3Control1 = poseFactory.of(20.3785, 42.4589, 0);
+    private final Pose garden1Under = poseFactory.of(63.3773, 117.5216, 90);
+    private final Pose garden2Under = poseFactory.of(64.203, 40.6056, 90.6151);
+    private final Pose garden3Under = poseFactory.of(28.7851, 8.0499, 180);
+    private final Pose garden4Under = poseFactory.of(9.7448, 8.0404, 180);
+    private final Pose parkAfterGardenStart = poseFactory.of(9.7448, 8.0404, 180);
+    private final Pose parkAfterGarden = poseFactory.of(15, 92, -90);
+    private final Pose parkAfterGardenControl1 = poseFactory.of(22.9901, 7.2563, 0);
+    private final Pose parkAfterGardenControl2 = poseFactory.of(36.6473, 57.2835, 0);
     private ForesightConfig c;
 
     public SharedPaths(ForesightConfig config) {
@@ -146,17 +160,6 @@ public class SharedPaths {
     public Path shoot2Under() {
         return Paths.path(shoot2Under1(), shoot2Under2(), shoot2Under3(), shoot2Under4());
     }
-
-    public Path shoot2Right() {
-        return Paths.curve(shoot2RightStart, shoot2RightControl1, shoot2Right).linear(shoot2RightStart, shoot2Right);
-    }
-
-    public Path garden() {
-        return Paths.curve(shoot2Right, gardenControl1, garden).constant(garden).with(
-            c.maxVelocityConstraint.at(20.0)
-        );
-    }
-
     public Path shoot3Right() {
         return Paths.line(shoot3RightStart, shoot3Right).linear(shoot3RightStart, shoot3Right);
     }
@@ -186,6 +189,36 @@ public class SharedPaths {
 
     public Path parkLeftSwap() {
         return Paths.line(parkLeftSwapStart, parkLeft).linear(parkLeftSwapStart, parkLeft);
+    }
+    public Path garden() {
+        return Paths.path(
+            Paths.line(shoot1, garden1).constant(garden1),
+            Paths.line(garden1, garden2).constant(garden2).with(
+                c.maxVelocityConstraint.at(20.0)
+            )
+        );
+    }
+
+    public Path shoot2Right() {
+        return Paths.line(garden2, shoot2Right).heading(Interpolator.piecewise().until(0.5, Interpolator.constant(shoot2RightSegment1Heading)).until(1, Interpolator.constant(shoot2RightSegment2Heading)));
+    }
+
+    public Path flower1Second() {
+        return Paths.curve(shoot2Right, flower1SecondControl1, flower1Second).constant(flower1Second);
+    }
+
+    public Path gardenSetup() {
+        return Paths.path(
+            Paths.line(shoot3, garden1Under).constant(garden1Under),
+            Paths.line(garden1Under, garden2Under).reverseTangent(),
+            Paths.line(garden2Under, garden3Under).constant(garden3Under),
+            Paths.line(garden3Under, garden4Under).constant(garden4Under).with(
+                c.maxVelocityConstraint.at(20.0)
+            )
+        );
+    }
+    public Path parkAfterGarden() {
+        return Paths.curve(parkAfterGardenStart, parkAfterGardenControl1, parkAfterGardenControl2, parkAfterGarden).linear(parkAfterGardenStart, parkAfterGarden);
     }
 }
 

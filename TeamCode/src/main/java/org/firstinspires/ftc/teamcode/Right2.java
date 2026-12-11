@@ -53,13 +53,18 @@ public class Right2 extends CommonOpMode{
                 drive.follow(paths.flower2())
             ),
             drive.follow(paths.shoot3()),
-            flowerCollector.instantWristUpCommand(),
             gate.gateOpenCommand(),
             new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
-            transfer.instantStopCommand(),
-            intake.instantStopCommand(),
-            drive.follow(paths.parkAfterShoot2())
+            new ParallelDeadlineGroup(
+                new SequentialCommandGroup(
+                    drive.follow(paths.gardenSetup())
+                ),
+                intake.smartInCommand()
+            ),
+            intake.instantOutCommand(),
+            flowerCollector.instantWristUpCommand(),
+            drive.follow(paths.parkAfterGarden())
         );
     }
     @Override
