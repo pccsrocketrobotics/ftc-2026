@@ -32,24 +32,29 @@ public class Right3 extends CommonOpMode{
             gate.gateCloseCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                new WaitCommand(5000),
+                new WaitCommand(4000),
                 drive.follow(paths.garden())
             ),
             drive.follow(paths.shoot2Right()),
-            vision.hiveTipped(),
-            gate.gateOpenCommand(),
-            new WaitCommand(Shooter.SHOOT_TIME),
-            gate.gateCloseCommand(),
-            intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                new WaitCommand(3500),
-                drive.follow(paths.flower1Second())
+                new WaitCommand(18000),
+                new SequentialCommandGroup(
+                    vision.hiveTipped(),
+                    gate.gateOpenCommand(),
+                    new WaitCommand(Shooter.SHOOT_TIME),
+                    gate.gateCloseCommand(),
+                    intake.instantInCommand(),
+                    new ParallelDeadlineGroup(
+                        new WaitCommand(3500),
+                        drive.follow(paths.flower1Second())
+                    ),
+                    drive.follow(paths.shoot3Right()),
+                    flowerCollector.instantWristUpCommand(),
+                    gate.gateOpenCommand(),
+                    new WaitCommand(Shooter.SHOOT_TIME),
+                    gate.gateCloseCommand()
+                )
             ),
-            drive.follow(paths.shoot3Right()),
-            flowerCollector.instantWristUpCommand(),
-            gate.gateOpenCommand(),
-            new WaitCommand(Shooter.SHOOT_TIME),
-            gate.gateCloseCommand(),
             transfer.instantStopCommand(),
             intake.instantStopCommand(),
             drive.follow(paths.parkAfterShoot3())

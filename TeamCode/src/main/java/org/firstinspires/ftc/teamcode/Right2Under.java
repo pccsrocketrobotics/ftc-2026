@@ -32,7 +32,7 @@ public class Right2Under extends CommonOpMode{
             gate.gateCloseCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                new WaitCommand(4000),
+                new WaitCommand(3500),
                 drive.follow(paths.flower1())
             ),
             new ParallelCommandGroup(
@@ -50,7 +50,7 @@ public class Right2Under extends CommonOpMode{
             gate.gateCloseCommand(),
             intake.instantInCommand(),
             new ParallelDeadlineGroup(
-                new WaitCommand(4000),
+                new WaitCommand(3500),
                 drive.follow(paths.flower2())
             ),
             drive.follow(paths.shoot3()),
@@ -58,9 +58,10 @@ public class Right2Under extends CommonOpMode{
             gate.gateOpenCommand(),
             new WaitCommand(Shooter.SHOOT_TIME),
             gate.gateCloseCommand(),
+            intake.instantOutCommand(),
             transfer.instantStopCommand(),
-            intake.instantStopCommand(),
-            drive.follow(paths.parkAfterShoot2())
+            drive.follow(paths.parkUnder())
+
         );
     }
     @Override
