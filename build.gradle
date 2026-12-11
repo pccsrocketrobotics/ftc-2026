@@ -35,14 +35,12 @@ repositories {
 //   ./gradlew disableSloth  -> stock SDK loading, fastest boot (use for competition)
 // In Gradle files, lines tagged "// SLOTH-ENABLED" are active only when Sloth is on,
 // lines tagged "// SLOTH-DISABLED" only when it's off; the other mode comments them out.
-// Android Studio run configurations are swapped as whole files in .run/:
-//   X.run.xml.sloth   -> the version used when Sloth is on
-//   X.run.xml.nosloth -> the version used when Sloth is off
-// The active one is renamed to X.run.xml; the inactive one keeps its suffix.
-// A configuration with no .nosloth version (like Sloth Load) is hidden when Sloth is off.
-// Do a full install after switching.
+// Android Studio run configurations in .run/ that only work in one mode are hidden in the
+// other by renaming them: X.run.xml -> X.run.xml.sloth (hidden while Sloth is off) or
+// X.run.xml.nosloth (hidden while Sloth is on). Do a full install after switching.
 def slothFiles = ['build.dependencies.gradle', 'TeamCode/build.gradle']
-def slothRunConfigs = ['Sloth Load', 'TeamCode']
+def slothOnlyRunConfigs = ['Sloth Load', 'TeamCode']
+def noSlothOnlyRunConfigs = ['TeamCode (no Sloth)']
 
 def toggleSlothLine = { String line, String on, String off ->
     def m = line =~ /^(\s*)(\/\/ ?)?(.*\/\/ ?(SLOTH-ENABLED|SLOTH-DISABLED)\s*)$/
@@ -62,22 +60,16 @@ def toggleSloth = { boolean enable ->
         def eol = f.text.contains('\r\n') ? '\r\n' : '\n'
         f.text = f.text.split('\r?\n', -1).collect { toggleSlothLine(it, on, off) }.join(eol)
     }
-    slothRunConfigs.each { name ->
-        def active = file(".run/${name}.run.xml")
-        def wanted = file(".run/${name}.run.xml.${enable ? 'sloth' : 'nosloth'}")
-        def stash = file(".run/${name}.run.xml.${enable ? 'nosloth' : 'sloth'}")
-        // No version waiting for this mode: either already switched, or (when disabling)
-        // a Sloth-only configuration that gets hidden.
-        if (!wanted.exists()) {
-            if (active.exists() && !stash.exists() && !enable) active.renameTo(stash)
-            return
-        }
-        if (active.exists()) {
-            if (stash.exists()) throw new GradleException("Both ${active.name} and ${stash.name} exist; remove one")
-            active.renameTo(stash)
-        }
-        wanted.renameTo(active)
+    def showRunConfig = { String name, String suffix, boolean show ->
+        def shown = file(".run/${name}.run.xml")
+        def hidden = file(".run/${name}.run.xml.${suffix}")
+        def (from, to) = show ? [hidden, shown] : [shown, hidden]
+        if (!from.exists()) return
+        if (to.exists()) throw new GradleException("Both ${from.name} and ${to.name} exist; remove one")
+        from.renameTo(to)
     }
+    slothOnlyRunConfigs.each { showRunConfig(it, 'sloth', enable) }
+    noSlothOnlyRunConfigs.each { showRunConfig(it, 'nosloth', !enable) }
     println "Sloth ${enable ? 'enabled' : 'disabled'}. Sync Gradle and do a full install."
 }
 
