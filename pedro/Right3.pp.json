@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T00:58:45.685Z",
+  "timestamp": "2026-12-11T18:23:55.000Z",
   "startPoint": {
     "x": 54,
     "y": 10.2,
@@ -28,7 +28,7 @@
         "reverse": false,
         "degrees": 0,
         "startDeg": -90,
-        "endDeg": -115,
+        "endDeg": -117,
         "piecewiseHeading": {
           "segments": [
             {
@@ -46,9 +46,128 @@
       }
     },
     {
-      "id": "line-q5rdwnms-0acziz",
+      "id": "line-a5jrccpc-zs3p0n",
       "color": "#4e79a7",
-      "name": "flower1",
+      "name": "garden1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32,
+        "y": 6
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": false,
+        "degrees": 185,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-kp7b5lhn-gr354h",
+      "color": "#b07aa1",
+      "name": "garden2",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 13,
+        "y": 6
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": false,
+        "degrees": 183,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-wj592roo-690ryv",
+      "color": "#b07aa1",
+      "name": "shoot2Right",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 39,
+        "y": 22
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "piecewise",
+        "reverse": false,
+        "degrees": 0,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "reversed": false,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "reversed": false,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": -117
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-zihxemue-psyeww",
+      "color": "#edc948",
+      "name": "flower1Second",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -88,90 +207,6 @@
       }
     },
     {
-      "id": "line-wj592roo-690ryv",
-      "color": "#b07aa1",
-      "name": "shoot2Right",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 39,
-        "y": 22
-      },
-      "controlPoints": [
-        {
-          "x": 37.67,
-          "y": 45.31
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "reverse": false,
-        "degrees": 0,
-        "startDeg": 180,
-        "endDeg": -115,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "line-vvux8yzh-qrlvsk",
-      "color": "#59a14f",
-      "name": "garden",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 8,
-        "y": 4
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 5
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "reverse": false,
-        "degrees": 180,
-        "startDeg": 0,
-        "endDeg": 0,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "line-52au1g47-o65ygp",
       "color": "#edc948",
       "name": "shoot3Right",
@@ -185,7 +220,16 @@
         "x": 39,
         "y": 22
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 44.5636,
+          "y": 48.634
+        },
+        {
+          "x": 33.3574,
+          "y": 29.2851
+        }
+      ],
       "heading": {
         "type": "linear",
         "reverse": false,
@@ -224,15 +268,15 @@
       },
       "controlPoints": [
         {
-          "x": 20.378499511718747,
-          "y": 42.45890048217771
+          "x": 20.3785,
+          "y": 42.4589
         }
       ],
       "heading": {
         "type": "linear",
         "reverse": false,
         "degrees": 0,
-        "startDeg": -115,
+        "startDeg": -117,
         "endDeg": -90,
         "piecewiseHeading": {
           "segments": [
@@ -420,7 +464,11 @@
     },
     {
       "kind": "path",
-      "lineId": "line-q5rdwnms-0acziz"
+      "lineId": "line-a5jrccpc-zs3p0n"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-kp7b5lhn-gr354h"
     },
     {
       "kind": "path",
@@ -428,7 +476,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-vvux8yzh-qrlvsk"
+      "lineId": "line-zihxemue-psyeww"
     },
     {
       "kind": "path",

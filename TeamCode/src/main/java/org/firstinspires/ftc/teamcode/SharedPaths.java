@@ -15,7 +15,6 @@ public class SharedPaths {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     public final Pose startRight = poseFactory.of(54, 10.2, -90);
-    public final Pose startShoot = poseFactory.of(60, 11, -90);
     public final Pose startLeft = poseFactory.of(31.8, 130.7, 90);
     private final Pose shoot1 = poseFactory.of(39, 22, -117);
     private final Pose parkAfterFlowerStart = poseFactory.of(14.9452, 47, 180);
@@ -51,13 +50,7 @@ public class SharedPaths {
     private final Pose shoot2Under3 = poseFactory.of(64, 117.3749, 90);
     private final Pose shoot2Under4 = poseFactory.of(39, 120, 115);
 
-    private final Pose shoot2RightStart = poseFactory.of(14.9452, 47, 180);
     private final Pose shoot2Right = poseFactory.of(39, 22, -117);
-    private final Pose shoot2RightControl1 = poseFactory.of(37.67, 45.31, 0);
-    private final Pose garden = poseFactory.of(8, 4, 180);
-    private final Pose gardenControl1 = poseFactory.of(30, 5, 0);
-    private final Pose halfwaySplit = poseFactory.of(61.1973, 105.986, 166.5847);
-    private final Pose point2Control1 = poseFactory.of(48.4424, 109.0283, 0);
     private final Pose shoot2Swap1 = poseFactory.of(64.1021, 102.4137, 90);
     private final Pose shoot2Swap1Control1 = poseFactory.of(50.4835, 105.3687, 0);
     private final Pose shoot2ShootStart = poseFactory.of(64.1021, 102.4137, 90);
@@ -77,14 +70,6 @@ public class SharedPaths {
     private final Pose parkAfterShoot3Start = poseFactory.of(39, 22, -117);
     private final Pose parkAfterShoot3 = poseFactory.of(15, 92, -90);
     private final Pose parkAfterShoot3Control1 = poseFactory.of(20.3785, 42.4589, 0);
-    private final Pose garden1Under = poseFactory.of(63.3773, 117.5216, 90);
-    private final Pose garden2Under = poseFactory.of(64.203, 40.6056, 90.6151);
-    private final Pose garden3Under = poseFactory.of(28.7851, 8.0499, 180);
-    private final Pose garden4Under = poseFactory.of(9.7448, 8.0404, 180);
-    private final Pose parkAfterGardenStart = poseFactory.of(9.7448, 8.0404, 180);
-    private final Pose parkAfterGarden = poseFactory.of(15, 92, -90);
-    private final Pose parkAfterGardenControl1 = poseFactory.of(22.9901, 7.2563, 0);
-    private final Pose parkAfterGardenControl2 = poseFactory.of(36.6473, 57.2835, 0);
     private final Pose parkUnder1 = poseFactory.of(63.3773, 117.5216, 90);
     private final Pose parkUnder2 = poseFactory.of(63.5304, 33.0388, 90);
     private final Pose parkUnder3 = poseFactory.of(15, 92, 90);
@@ -173,14 +158,6 @@ public class SharedPaths {
     public Path parkAfterShoot3() {
         return Paths.curve(parkAfterShoot3Start, parkAfterShoot3Control1, parkAfterShoot3).linear(parkAfterShoot3Start, parkAfterShoot3);
     }
-
-    public Path flower2L2() {
-        return Paths.curve(shoot2, shoot2Control1, shoot2Control2, flower1).linear(shoot2, flower1);
-    }
-
-    public Path parkAfterF2() {
-        return Paths.curve(flower1, shoot2Control1, parkAfterShoot3).linear(flower1, parkAfterShoot3);
-    }
     public Path shoot2Swap1() {
         return Paths.curve(flower1Left, shoot2Swap1Control1, shoot2Swap1).constant(shoot2Swap1);
     }
@@ -211,17 +188,6 @@ public class SharedPaths {
 
     public Path flower1Second() {
         return Paths.curve(shoot2Right, flower1SecondControl1, flower1Second).constant(flower1Second);
-    }
-
-    public Path gardenSetup() {
-        return Paths.path(
-            Paths.line(shoot3, garden1Under).constant(garden1Under),
-            Paths.line(garden1Under, garden2Under).reverseTangent(),
-            Paths.line(garden2Under, garden3Under).constant(garden3Under),
-            Paths.line(garden3Under, garden4Under).constant(garden4Under).with(
-                c.maxVelocityConstraint.at(20.0)
-            )
-        );
     }
     public Path parkUnder() {
         return Paths.path(Paths.line(shoot3, parkUnder1).constant(parkUnder1), Paths.line(parkUnder1, parkUnder2).constant(parkUnder2), Paths.curve(parkUnder2, parkUnder3Control1, parkUnder3Control2, parkUnder3).constant(parkUnder3));
